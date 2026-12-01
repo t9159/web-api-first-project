@@ -27,6 +27,7 @@ namespace WebAPI.Controllers
         }
         // GET api/<UsersController>/5
         [HttpGet("{id}")]
+        //Why isn't it implemented? It should return the user with this id (or NotFound / NoContent). The assignment asks all functions to use async/await: return Task<ActionResult<UserResponseDTO>>
         public string Get(int id)
         {
             return "value";
@@ -34,6 +35,7 @@ namespace WebAPI.Controllers
 
         // POST api/<UsersController>
         [HttpPost]
+        //Why does the registration return 400 with the first name, last name and email reported as required? Check that the request body matches the UserRequestDTO properties
         public async Task<ActionResult<UserResponseDTO>> Post([FromBody] UserRequestDTO userRequestDTO)
         {
             int score = int.Parse(_configuration["StrongPasswordScore:Developer"]);
@@ -50,6 +52,7 @@ namespace WebAPI.Controllers
         }
 
         [HttpPost("Login")]
+        //Why does login return 400 with the email reported as required? The assignment asks a wrong password to return 204: check the request body matches LoginUserRequestDTO
         public async Task<ActionResult<UserResponseDTO>> Post([FromBody] LoginUserRequestDTO loginUserRequestDTO)
         {
             LoginUser loginUser = _mapper.Map<LoginUserRequestDTO, LoginUser>(loginUserRequestDTO);

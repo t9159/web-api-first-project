@@ -23,6 +23,7 @@ namespace WebAPI.Controllers
         }
         // GET api/<OrdersController>/5
         [HttpGet("{id}")]
+        //The assignment asks all functions to use async/await: return Task<ActionResult<OrderResponseDTO>> and await the service
         public string Get(int id)
         {
             return "value";

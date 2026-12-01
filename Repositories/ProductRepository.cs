@@ -26,6 +26,7 @@ namespace Repositories
             IEnumerable<Product> products = await query.ToListAsync();
             return products;
         }
+        //The assignment asks all functions to use async/await: mark this method async and await the query
         public Task<Product> GetProduct(int id)
         {
             Task<Product> product = _storeDBContext.Products.Include(p => p.Category).Where(u => u.Id == id).FirstOrDefaultAsync();

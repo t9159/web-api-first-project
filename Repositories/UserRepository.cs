@@ -20,6 +20,7 @@ namespace Repositories
             return user;
         }
 
+        //The assignment asks all functions to use async/await: mark this method async and return Task<User> with await
         public Task<User> GetUser(LoginUser loginUser)
         {
             Task<User> user = _context.Users.FirstOrDefaultAsync(u => u.Email == loginUser.Email && u.Password == loginUser.Password);
