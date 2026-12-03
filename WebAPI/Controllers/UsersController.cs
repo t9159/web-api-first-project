@@ -27,6 +27,7 @@ namespace WebAPI.Controllers
         }
         // GET api/<UsersController>/5
         [HttpGet("{id}")]
+        //Why isn't it implemented? It should read the user with this id (or NotFound / NoContent), and it should be async
         public string Get(int id)
         {
             return "value";
@@ -65,6 +66,7 @@ namespace WebAPI.Controllers
         [HttpPut("{id}")]
         public async Task<ActionResult> Put(int id, [FromBody] UserRequestDTO updateUserDTODetails)
         {
+            //The assignment asks to keep the password strength parameter in appsettings and read it with IConfiguration, not to write the number in the code
             if (_strongPasswordService.GetStrongPassword(updateUserDTODetails.Password).Score > 2)
             {
                 User updateUserDetails = _mapper.Map<UserRequestDTO, User>(updateUserDTODetails);

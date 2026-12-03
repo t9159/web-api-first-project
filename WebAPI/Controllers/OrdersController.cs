@@ -23,6 +23,7 @@ namespace WebAPI.Controllers
         }
         // GET api/<OrdersController>/5
         [HttpGet("{id}")]
+        //The assignment asks all functions to use async/await: return Task<...> instead of string. Why does it return a fixed value?
         public string Get(int id)
         {
             return "value";
