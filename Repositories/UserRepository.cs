@@ -14,17 +14,23 @@ namespace Repositories
 
         public async Task<User> AddUser(User user) 
         {
-            _context.Users.Add(user);
+            await _context.Users.AddAsync(user);
+            await _context.Orders.Include(o=>o.OrderItems).ThenInclude(oi=>oi.Product).FirstOrDefaultAsync();
             await _context.SaveChangesAsync();
 
             return user;
         }
-
-        public Task<User> GetUser(LoginUser loginUser)
+        public async Task<User> GetUser(int id)
         {
-            Task<User> user = _context.Users.FirstOrDefaultAsync(u => u.Email == loginUser.Email && u.Password == loginUser.Password);
+            User user = await _context.Users.FirstOrDefaultAsync(u => u.Id == id);
             return user;
         }
+        public async Task<User> GetUser(LoginUser loginUser)
+        {
+            User user = await _context.Users.FirstOrDefaultAsync(u => u.Email == loginUser.Email && u.Password == loginUser.Password);
+            return user;
+        }
+    
         public async Task UpdateUser(int id, User updateUserDetails)
         {
             updateUserDetails.Id = id;

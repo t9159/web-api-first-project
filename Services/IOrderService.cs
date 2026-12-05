@@ -8,5 +8,7 @@ namespace Services
     public interface IOrderService
     {
         public Task<Order> AddOrder(Order order);
+        public Task<Order> GetOrder(int id);
+
     }
 }

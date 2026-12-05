@@ -26,9 +26,9 @@ namespace Repositories
             IEnumerable<Product> products = await query.ToListAsync();
             return products;
         }
-        public Task<Product> GetProduct(int id)
+        public async Task<Product> GetProduct(int id)
         {
-            Task<Product> product = _storeDBContext.Products.Include(p => p.Category).Where(u => u.Id == id).FirstOrDefaultAsync();
+            Product product =await _storeDBContext.Products.Include(p => p.Category).Where(u => u.Id == id).FirstOrDefaultAsync();
             return product;
         }
     }

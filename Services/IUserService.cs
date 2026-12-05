@@ -10,5 +10,7 @@ namespace Services
         public Task<User> AddUser(User user);
         public Task<User> GetUser(LoginUser loginUser);
         public Task UpdateUser(int id, User updateUserDetails);
+        public Task<User> GetUser(int id);
+
     }
 }

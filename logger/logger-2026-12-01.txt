@@ -1,3 +1,5 @@
 2026-12-01 01:23:25.1772|INFO|WebAPI.Controllers.UsersController|Login attempted with user name: 536tamar@gmail.com 
 2026-12-01 01:25:04.2212|INFO|WebAPI.Controllers.UsersController|Added attempted with user name: ruti7191231@gmail.com, name: ruti gamliel 
 2026-12-01 02:17:12.1846|INFO|WebAPI.Controllers.OrdersController|Added order number: 9, by user number: 2 
+2026-12-01 03:45:53.0483|INFO|WebAPI.Controllers.OrdersController|Added order number: 1002, by user number: 2 
+2026-12-01 21:20:14.9341|INFO|WebAPI.Controllers.OrdersController|Added order number: 2002, by user number: 2 

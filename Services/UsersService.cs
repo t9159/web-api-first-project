@@ -19,6 +19,10 @@ namespace Services
         {
             return await _userRepository.GetUser(loginUser);
         }
+        public async Task<User> GetUser(int id)
+        {
+            return await _userRepository.GetUser(id);
+        }
         public async Task UpdateUser(int id, User updateUserDetails)
         {
             await _userRepository.UpdateUser(id, updateUserDetails);

@@ -27,9 +27,13 @@ namespace WebAPI.Controllers
         }
         // GET api/<UsersController>/5
         [HttpGet("{id}")]
-        public string Get(int id)
+        public async Task<ActionResult<UserResponseDTO>> Get(int id)
         {
-            return "value";
+            User user = await _usersService.GetUser(id);
+            if (user == null)
+                return NoContent();
+            UserResponseDTO userResponseDTO = _mapper.Map<UserResponseDTO>(user);
+            return Ok(userResponseDTO);
         }
 
         // POST api/<UsersController>
