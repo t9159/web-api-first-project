@@ -1,5 +1,4 @@
 ﻿using Entities;
-using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
 namespace Repositories
 {
@@ -15,7 +14,6 @@ namespace Repositories
         public async Task<User> AddUser(User user) 
         {
             await _context.Users.AddAsync(user);
-            await _context.Orders.Include(o=>o.OrderItems).ThenInclude(oi=>oi.Product).FirstOrDefaultAsync();
             await _context.SaveChangesAsync();
 
             return user;

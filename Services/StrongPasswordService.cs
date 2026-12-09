@@ -1,16 +1,17 @@
-﻿using Entities;
-using Zxcvbn;
+﻿using Zxcvbn;
 
 namespace Services
 {
-    public class StrongPasswordService:IStrongPasswordService
+    public class StrongPasswordService : IStrongPasswordService
     {
-        
         public Result GetStrongPassword(string password)
         {
-            return(Zxcvbn.Core.EvaluatePassword(password));
-        }
+            if (string.IsNullOrEmpty(password))
+            {
+                return new Result();
+            }
 
-       
+            return Core.EvaluatePassword(password);
+        }
     }
 }

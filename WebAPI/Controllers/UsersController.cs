@@ -31,7 +31,7 @@ namespace WebAPI.Controllers
         {
             User user = await _usersService.GetUser(id);
             if (user == null)
-                return NoContent();
+                return NotFound();
             UserResponseDTO userResponseDTO = _mapper.Map<UserResponseDTO>(user);
             return Ok(userResponseDTO);
         }
@@ -69,7 +69,8 @@ namespace WebAPI.Controllers
         [HttpPut("{id}")]
         public async Task<ActionResult> Put(int id, [FromBody] UserRequestDTO updateUserDTODetails)
         {
-            if (_strongPasswordService.GetStrongPassword(updateUserDTODetails.Password).Score > 2)
+            int score = int.Parse(_configuration["StrongPasswordScore:Developer"]);
+            if (_strongPasswordService.GetStrongPassword(updateUserDTODetails.Password).Score > score)
             {
                 User updateUserDetails = _mapper.Map<UserRequestDTO, User>(updateUserDTODetails);
                 await _usersService.UpdateUser(id, updateUserDetails);

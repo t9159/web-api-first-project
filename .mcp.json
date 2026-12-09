@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "storedb": {
+      "type": "stdio",
+      "command": "cmd",
+      "args": [
+        "/c",
+        "cd /d D:\\API\\WebAPI && dab start --mcp-stdio --config dab-config.json"
+      ]
+    }
+  }
+}

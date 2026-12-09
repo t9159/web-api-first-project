@@ -1,0 +1,41 @@
+{
+  "$schema": "https://github.com/Azure/data-api-builder/releases/download/v2.1.7/dab.draft.schema.json",
+  "data-source": {
+    "database-type": "mssql",
+    "connection-string": "@env('STOREDB_CONNECTION_STRING')"
+  },
+  "runtime": {
+    "mcp": { "enabled": true },
+    "host": {
+      "mode": "development",
+      "authentication": { "provider": "Unauthenticated" }
+    }
+  },
+  "entities": {
+    "Category": {
+      "source": "dbo.Categories",
+      "permissions": [ { "role": "anonymous", "actions": [ "read" ] } ]
+    },
+    "Product": {
+      "source": "dbo.Products",
+      "permissions": [ { "role": "anonymous", "actions": [ "read" ] } ]
+    },
+    "Order": {
+      "source": "dbo.Orders",
+      "permissions": [ { "role": "anonymous", "actions": [ "read" ] } ]
+    },
+    "OrderItem": {
+      "source": "dbo.Order_Items",
+      "permissions": [ { "role": "anonymous", "actions": [ "read" ] } ]
+    },
+    "User": {
+      "source": "dbo.Users",
+      "permissions": [
+        {
+          "role": "anonymous",
+          "actions": [ { "action": "read", "fields": { "exclude": [ "Password" ] } } ]
+        }
+      ]
+    }
+  }
+}

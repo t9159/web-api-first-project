@@ -28,7 +28,7 @@ namespace WebAPI.Controllers
             Order order = await _orderService.GetOrder(id);
             if (order == null)
             {
-                return NoContent();
+                return NotFound();
             }
             OrderResponseDTO orderResponseDTO = _mapper.Map<OrderResponseDTO>(order);
             return Ok(orderResponseDTO);

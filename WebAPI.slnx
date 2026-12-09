@@ -1,4 +1,9 @@
 <Solution>
+  <Folder Name="/Tests/">
+    <Project Path="Tests/Repositories.Tests/Repositories.Tests.csproj" />
+    <Project Path="Tests/Services.Tests/Services.Tests.csproj" />
+    <Project Path="Tests/WebAPI.Tests/WebAPI.Tests.csproj" />
+  </Folder>
   <Project Path="DTOs/DTOs.csproj" />
   <Project Path="Entities/Entities.csproj" Id="f585e7b4-2c2f-4ac9-920f-f0d57b2e580f" />
   <Project Path="Repositories/Repositories.csproj" Id="d035d0e6-7eee-4b7c-9017-bdbfb752ca79" />
