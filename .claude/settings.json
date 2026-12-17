@@ -45,7 +45,7 @@
       "Bash(git clean:*)",
       "Bash(sqllocaldb delete:*)",
       "Bash(sqllocaldb stop:*)",
-      "Edit(/Logging/**)"
+      "Edit(/logger/**)"
     ]
   }
 }
