@@ -32,7 +32,7 @@ const displayDetails = () => {
     const updateLastName = document.querySelector("#updateLastName")
     upDetails.style.display = "block"
     updateEmail.value = currUser.email
-    updatePassword.value = currUser.password
+    //updatePassword.value = ""
     updateFirstName.value = currUser.firstName
     updateLastName.value = currUser.lastName
 

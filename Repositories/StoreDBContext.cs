@@ -4,7 +4,6 @@ using System;
 using System.Collections.Generic;
 using Microsoft.EntityFrameworkCore;
 using Entities;
-
 namespace Repositories;
 
 public partial class StoreDBContext : DbContext
@@ -16,11 +15,7 @@ public partial class StoreDBContext : DbContext
     public StoreDBContext(DbContextOptions<StoreDBContext> options)
         : base(options)
     {
-
     }
-
-
-    public virtual DbSet<User> Users { get; set; }
 
     public virtual DbSet<Category> Categories { get; set; }
 
@@ -30,25 +25,13 @@ public partial class StoreDBContext : DbContext
 
     public virtual DbSet<Product> Products { get; set; }
 
+    public virtual DbSet<Rating> Ratings { get; set; }
 
+    public virtual DbSet<User> Users { get; set; }
+
+  
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-
-        modelBuilder.Entity<User>(entity =>
-        {
-            entity.Property(e => e.Email)
-                .IsRequired()
-                .HasMaxLength(50);
-            entity.Property(e => e.FirstName)
-                .IsRequired()
-                .HasMaxLength(50);
-            entity.Property(e => e.LastName)
-                .IsRequired()
-                .HasMaxLength(10);
-            entity.Property(e => e.Password)
-                .IsRequired()
-                .HasMaxLength(50);
-        });
         modelBuilder.Entity<Category>(entity =>
         {
             entity.Property(e => e.CategoryName)
@@ -65,7 +48,7 @@ public partial class StoreDBContext : DbContext
                 .HasColumnName("Total_Sum");
             entity.Property(e => e.UserId).HasColumnName("User_Id");
 
-            entity.HasOne<User>().WithMany()
+            entity.HasOne(d => d.User).WithMany(p => p.Orders)
                 .HasForeignKey(d => d.UserId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_Orders_Users");
@@ -110,6 +93,47 @@ public partial class StoreDBContext : DbContext
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_Products_Categories");
         });
+
+        modelBuilder.Entity<Rating>(entity =>
+        {
+            entity.ToTable("RATING");
+
+            entity.Property(e => e.RatingId).HasColumnName("RATING_ID");
+            entity.Property(e => e.Host)
+                .HasMaxLength(50)
+                .HasColumnName("HOST");
+            entity.Property(e => e.Method)
+                .HasMaxLength(10)
+                .IsFixedLength()
+                .HasColumnName("METHOD");
+            entity.Property(e => e.Path)
+                .HasMaxLength(50)
+                .HasColumnName("PATH");
+            entity.Property(e => e.RecordDate)
+                .HasColumnType("datetime")
+                .HasColumnName("Record_Date");
+            entity.Property(e => e.Referer)
+                .HasMaxLength(100)
+                .HasColumnName("REFERER");
+            entity.Property(e => e.UserAgent).HasColumnName("USER_AGENT");
+        });
+
+        modelBuilder.Entity<User>(entity =>
+        {
+            entity.Property(e => e.Email)
+                .IsRequired()
+                .HasMaxLength(50);
+            entity.Property(e => e.FirstName)
+                .IsRequired()
+                .HasMaxLength(50);
+            entity.Property(e => e.LastName)
+                .IsRequired()
+                .HasMaxLength(10);
+            entity.Property(e => e.Password)
+                .IsRequired()
+                .HasMaxLength(50);
+        });
+
         OnModelCreatingPartial(modelBuilder);
     }
 

@@ -3,6 +3,7 @@ using Services;
 using Entities;
 using Microsoft.EntityFrameworkCore;
 using NLog.Web;
+using WebAPI.MiddleWares;
 
 var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
@@ -18,12 +19,25 @@ builder.Services.AddTransient<IOrderService, OrderService>();
 builder.Services.AddTransient<IOrderRepository, OrderRepository>();
 builder.Services.AddTransient<ICategoryService, CategoryService>();
 builder.Services.AddTransient<ICategoriesRepository, CategoriesRepository>();
+builder.Services.AddTransient<IRatingRepository, RatingRepository>();
+builder.Services.AddTransient<IRatingService, RatingService>();
 builder.Services.AddOpenApi();
 builder.Services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
 
 builder.Services.AddDbContext<StoreDBContext>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("Home")), ServiceLifetime.Transient);
 var app = builder.Build();
 
+app.UseErrorHandlingMiddleware();
+
+app.Map("/api", app2 =>
+{
+    app2.UseRouting();
+    app2.UseRaitingMiddleware();
+    app2.UseEndpoints(endpoint =>
+    {
+        endpoint.MapControllers();
+    });
+});
 
 app.UseStaticFiles();
 // Configure the HTTP request pipeline.
