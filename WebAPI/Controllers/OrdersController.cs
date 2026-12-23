@@ -35,6 +35,7 @@ namespace WebAPI.Controllers
         }
 
         // POST api/<OrdersController>
+        //The assignment asks controller actions to use DTOs (for example OrderDto), not the entity Order
         [HttpPost]
         public async Task<ActionResult<Order>> Post([FromBody] OrderRequestDTO orderRequestDTO)
         {
