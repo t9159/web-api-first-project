@@ -16,6 +16,7 @@ namespace Repositories
              _context = context;
             _configuration = configuration;
         }
+        //The assignment asks all functions to use async/await: return Task<int>, mark the method async, and use OpenAsync and await ExecuteNonQueryAsync() instead of the blocking calls
         public int AddRating(Rating rating)
         {
             string query = "INSERT INTO RATING(HOST, METHOD, PATH, REFERER, USER_AGENT, Record_Date) " +

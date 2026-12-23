@@ -15,6 +15,7 @@ namespace Repositories
         {
             _storeDBContext = storeDBContext;
         }
+        //The assignment asks for a product search with LINQ: filter by description, minimum and maximum price and category ids, page with Skip and Take, and return the total count with CountAsync
         public async Task<IEnumerable<Product>> GetProducts(int position, int skip, string? name, string? desc,
             int? minPrice, int? maxPrice, int?[] categoriesId)
         {
