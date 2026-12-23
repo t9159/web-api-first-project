@@ -16,6 +16,8 @@ namespace WebAPI.Tests
         private const string ConnectionStringTemplate =
             @"Data Source=(LocalDB)\MSSQLLocalDB;Initial Catalog={0};Integrated Security=True";
         private const string DatabaseNamePrefix = "StoreDB_ApiTest_";
+        private const string TestReferer = "http://localhost/index.html";
+        private const string TestUserAgent = "WebAPI.Tests/1.0";
 
         private readonly string _databaseName;
         private readonly string _connectionString;
@@ -43,6 +45,13 @@ namespace WebAPI.Tests
         {
             await base.DisposeAsync();
             DeleteDatabase();
+        }
+
+        protected override void ConfigureClient(HttpClient client)
+        {
+            base.ConfigureClient(client);
+            client.DefaultRequestHeaders.Referrer = new Uri(TestReferer);
+            client.DefaultRequestHeaders.UserAgent.ParseAdd(TestUserAgent);
         }
 
         protected override void ConfigureWebHost(IWebHostBuilder builder)

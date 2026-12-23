@@ -13,13 +13,16 @@ namespace Repositories.Tests
         public DatabaseFixture()
         {
             string databaseName = $"{DatabaseNamePrefix}{Guid.NewGuid():N}";
+            ConnectionString = string.Format(ConnectionStringTemplate, databaseName);
             _options = new DbContextOptionsBuilder<StoreDBContext>()
-                .UseSqlServer(string.Format(ConnectionStringTemplate, databaseName))
+                .UseSqlServer(ConnectionString)
                 .Options;
 
             using StoreDBContext context = CreateContext();
             context.Database.EnsureCreated();
         }
+
+        public string ConnectionString { get; }
 
         public StoreDBContext CreateContext()
         {

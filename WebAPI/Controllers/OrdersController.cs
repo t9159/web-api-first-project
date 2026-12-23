@@ -39,13 +39,17 @@ namespace WebAPI.Controllers
         public async Task<ActionResult<Order>> Post([FromBody] OrderRequestDTO orderRequestDTO)
         {
             Order order = _mapper.Map<OrderRequestDTO, Order>(orderRequestDTO);
-            order = await _orderService.AddOrder(order);
+            try{
+                order = await _orderService.AddOrder(order);
             if (order == null)
                 return BadRequest();
             OrderResponseDTO orderResponseDTO = _mapper.Map<Order, OrderResponseDTO>(order);
             _logger.LogInformation($"Added order number: {order.Id}, by user number: {order.UserId} ");
             return CreatedAtAction(nameof(Get), new { id = orderResponseDTO.Id }, orderResponseDTO);
-
+            }
+            catch (Exception ex){
+                return NotFound();
+            }
         }
         
     }

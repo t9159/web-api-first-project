@@ -89,5 +89,16 @@ namespace WebAPI.Tests
 
             Assert.IsType<BadRequestResult>(result.Result);
         }
+
+        [Fact]
+        public async Task Post_ServiceThrows_ReturnsNotFound()
+        {
+            _serviceMock.Setup(service => service.AddOrder(It.IsAny<Order>()))
+                .ThrowsAsync(new Exception("Trying to create order, with not existing product"));
+
+            ActionResult<Order> result = await _controller.Post(_request);
+
+            Assert.IsType<NotFoundResult>(result.Result);
+        }
     }
 }

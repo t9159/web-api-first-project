@@ -65,5 +65,8 @@ DTOs (API contracts), referenced by WebAPI and Entities
 - `/new-endpoint`: use for every new API endpoint. Plans the DTO with the user first, then builds the full chain from controller to repository.
 - `/xunit`: use when writing tests. If it conflicts with **Tests** above, follow **Tests**.
 
+**Hooks** (`.claude/hooks/`, registered in `.claude/settings.json`)
+- `ask-before-test-edit.sh`: PreToolUse hook; editing any file under `Tests/` (or `*Test.cs`/`*Tests.cs`), or a Bash command that changes one, prompts the user first. Running or reading tests does not.
+
 **MCP servers** (`.mcp.json`)
 - `storedb`: read-only access to the `StoreDB` tables, for checking data and schema. Runs on Data API builder (`dab-config.json`) and needs the `dab` tool and `STOREDB_CONNECTION_STRING` in `.env`. Restart Claude Code after config or schema changes.

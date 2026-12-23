@@ -29,7 +29,7 @@ namespace Services
                     var p = await _ProductRepository.GetProduct(product.ProductId);
                     if (p == null)
                         throw new Exception("Trying to create order, with not existing product");
-                    totalSum += p.Price* product.Quantity;
+                    totalSum += p.Price* product.Quantity;  
                 }
                 if (totalSum != order.TotalSum)
                     _logger.LogError("Trying to create order with wrong total sum");
@@ -39,7 +39,7 @@ namespace Services
             catch (Exception ex)
             {
                 _logger.LogError(ex.Message);
-                throw(ex);
+                throw;
             }
         }
         public async Task<Order> GetOrder(int id) 

@@ -39,15 +39,38 @@ namespace WebAPI.Tests
         public async Task Get_CreatedOrder_ReturnsOkWithOrder()
         {
             (int userId, int productId) = await SeedUserAndProduct("Bag");
-            var request = new OrderRequestDTO(userId, new DateTime(2026, 12, 1), 40, [new OrderItemRequestDTO(productId, 1)]);
+            var request = new OrderRequestDTO(userId, new DateTime(2026, 12, 1), 20, [new OrderItemRequestDTO(productId, 1)]);
             OrderResponseDTO? created = await (await _client.PostAsJsonAsync(Url, request)).Content.ReadFromJsonAsync<OrderResponseDTO>();
 
             HttpResponseMessage response = await _client.GetAsync($"{Url}/{created!.Id}");
 
             Assert.Equal(HttpStatusCode.OK, response.StatusCode);
             OrderResponseDTO? order = await response.Content.ReadFromJsonAsync<OrderResponseDTO>();
-            Assert.Equal((userId, 40m), (order!.UserId, order.TotalSum));
+            Assert.Equal((userId, 20m), (order!.UserId, order.TotalSum));
             Assert.Equal([new OrderItemResponseDTO("Bag", 1)], order.OrderItems);
+        }
+
+        [Fact]
+        public async Task Post_WrongTotalSum_SavesCalculatedTotalSum()
+        {
+            (int userId, int productId) = await SeedUserAndProduct("Book");
+            var request = new OrderRequestDTO(userId, new DateTime(2026, 12, 1), 999, [new OrderItemRequestDTO(productId, 2)]);
+            OrderResponseDTO? created = await (await _client.PostAsJsonAsync(Url, request)).Content.ReadFromJsonAsync<OrderResponseDTO>();
+
+            OrderResponseDTO? order = await _client.GetFromJsonAsync<OrderResponseDTO>($"{Url}/{created!.Id}");
+
+            Assert.Equal(40m, order!.TotalSum);
+        }
+
+        [Fact]
+        public async Task Post_NonExistingProduct_ReturnsNotFound()
+        {
+            (int userId, _) = await SeedUserAndProduct("Cup");
+            var request = new OrderRequestDTO(userId, new DateTime(2026, 12, 1), 20, [new OrderItemRequestDTO(MissingId, 1)]);
+
+            HttpResponseMessage response = await _client.PostAsJsonAsync(Url, request);
+
+            Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
         }
 
         [Fact]
